@@ -1,0 +1,7 @@
+query,method,relevant_count,hits_at_k,recall@5,precision@5,reciprocal_rank,retrieved_ids
+Which historical maintenance records describe engine oil leaks?,Optimized_RRF,22,2,0.09090909090909091,0.4,1.0,101101;103082;101244;103480;100403
+Which historical maintenance records describe engine oil leaks?,Optimized_RRF_Reranker,22,2,0.09090909090909091,0.4,1.0,101101;101244;103805;103806;105248
+Which maintenance records report engine overtemperature?,Optimized_RRF,1,1,1.0,0.2,0.25,105050;104459;102822;105055;101750
+Which maintenance records report engine overtemperature?,Optimized_RRF_Reranker,1,1,1.0,0.2,1.0,105055;105834;104681;100135;104399
+Which historical records describe spark plug fouling?,Optimized_RRF,1,0,0.0,0.0,0.0,105888;101697;101156;101073;100331
+Which historical records describe spark plug fouling?,Optimized_RRF_Reranker,1,1,1.0,0.2,1.0,100004;105723;102100;106113;103007

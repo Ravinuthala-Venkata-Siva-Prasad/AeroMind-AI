@@ -1,0 +1,13 @@
+query,method,relevant_count,hits_at_k,recall@5,precision@5,reciprocal_rank,retrieved_ids
+Which historical maintenance records describe engine oil leaks?,FAISS,22,5,0.22727272727272727,1.0,1.0,104671;103120;104778;103117;103159
+Which historical maintenance records describe engine oil leaks?,BM25,22,0,0.0,0.0,0.0,103480;100403;104028;101741;105954
+Which historical maintenance records describe engine oil leaks?,Hybrid_RRF,22,3,0.13636363636363635,0.6,1.0,101101;103082;101244;104671;103480
+Which historical maintenance records describe engine oil leaks?,Hybrid_RRF_Reranker,22,4,0.18181818181818182,0.8,1.0,101101;104778;101562;101244;103805
+Which maintenance records report engine overtemperature?,FAISS,1,0,0.0,0.0,0.0,105549;102453;101757;104680;105547
+Which maintenance records report engine overtemperature?,BM25,1,1,1.0,0.2,0.25,105050;104459;102822;105055;101750
+Which maintenance records report engine overtemperature?,Hybrid_RRF,1,0,0.0,0.0,0.0,105549;105050;102453;104459;101757
+Which maintenance records report engine overtemperature?,Hybrid_RRF_Reranker,1,1,1.0,0.2,1.0,105055;105546;100071;104680;105782
+Which historical records describe spark plug fouling?,FAISS,1,0,0.0,0.0,0.0,105445;105888;101958;101073;100331
+Which historical records describe spark plug fouling?,BM25,1,0,0.0,0.0,0.0,101156;101697;102100;105888;103007
+Which historical records describe spark plug fouling?,Hybrid_RRF,1,0,0.0,0.0,0.0,105888;101697;101156;101073;105445
+Which historical records describe spark plug fouling?,Hybrid_RRF_Reranker,1,1,1.0,0.2,1.0,100004;105123;105723;102100;103007

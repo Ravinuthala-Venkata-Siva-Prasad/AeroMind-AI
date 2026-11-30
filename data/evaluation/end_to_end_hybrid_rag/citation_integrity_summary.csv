@@ -1,0 +1,2 @@
+query,number_of_retrieved_sources,number_of_cited_ids,number_of_valid_cited_ids,number_of_invalid_cited_ids,citation_integrity_pass,has_at_least_one_citation
+What do the historical maintenance records say about engine oil leaks?,5,0,0,0,True,False

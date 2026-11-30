@@ -1,0 +1,14 @@
+{
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "faiss_index_source": "D:\\Projects\\AeroMind-AI\\models\\rag\\faiss_index\\maintnet_faiss.index",
+    "fusion": "Weighted Reciprocal Rank Fusion",
+    "candidate_k": 30,
+    "rrf_k": 60,
+    "faiss_weight": 1.0,
+    "bm25_weight": 1.5,
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_enabled": true,
+    "reranker_device": "cuda",
+    "top_k": 5,
+    "created_at_utc": "2026-11-30T16:57:51.958829+00:00"
+}

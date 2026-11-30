@@ -1,0 +1,7 @@
+method,mean_recall@5,mean_precision@5,mean_mrr,result_source
+Earlier Hybrid RRF + Reranker,0.727273,0.4,1.0,Previously recorded baseline
+Optimized_RRF_Reranker,0.6969696969696969,0.26666666666666666,1.0,Measured in current notebook run
+Optimized_RRF,0.3636363636363636,0.20000000000000004,0.4166666666666667,Measured in current notebook run
+Original BM25,0.333333,0.066667,0.083333,Previously recorded baseline
+Original FAISS,0.075758,0.333333,0.333333,Previously recorded baseline
+Original Hybrid RRF,0.045455,0.2,0.333333,Previously recorded baseline

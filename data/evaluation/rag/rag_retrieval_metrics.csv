@@ -1,0 +1,4 @@
+query,relevant_count,retrieved_count,hits_at_k,retrieved_ids,recall@5,precision@5,reciprocal_rank
+Which historical maintenance records describe engine oil leaks?,22,5,5,104671;103120;104778;103117;103159,0.22727272727272727,1.0,1.0
+Which maintenance records report engine overtemperature?,1,5,0,105549;102453;101757;104680;105547,0.0,0.0,0.0
+Which historical records describe spark plug fouling?,1,5,0,105445;105888;101958;101073;100331,0.0,0.0,0.0

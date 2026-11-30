@@ -1,0 +1,3 @@
+method,total_hits_at_5,total_labelled_relevant,pooled_recall_at_5
+Optimized_RRF,3,24,0.125
+Optimized_RRF_Reranker,4,24,0.16666666666666666

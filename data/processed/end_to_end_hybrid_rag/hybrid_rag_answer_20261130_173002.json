@@ -1,0 +1,59 @@
+{
+    "query": "What do the historical maintenance records say about engine oil leaks?",
+    "model": "openai/gpt-oss-120b",
+    "created_at_utc": "2026-11-30T17:30:02.589437+00:00",
+    "retrieval_configuration": {
+        "candidate_k": 30,
+        "rrf_k": 60,
+        "faiss_weight": 1.0,
+        "bm25_weight": 1.5
+    },
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_device": "cuda",
+    "answer": "**Summary**  \nThe retrieved maintenance entries document several instances of oil‑leak complaints on the aircraft’s engines. Leaks were reported on the right‑hand (R/H) side of the engine, on oil‑return lines, at a crankcase seal location, and on a backbone bolt. In some cases the leak was verified as “good” (i.e., not present on re‑check), while one record shows a seal replacement to correct a confirmed leak.\n\n**Record examples**\n\n| Record ID | Reported leak location / finding | Follow‑up action |\n|-----------|----------------------------------|------------------|\n| 101101 | Oil leak evidence on the R/H side; loose cylinder oil‑return line clamps identified after washing the engine. | No repair action recorded beyond the observation. |\n| 101244 | R/H engine oil‑return lines were leaking. | Leak check later reported as “good.” |\n| 103805 | Oil leak at the front lower portion of the crankcase, near the oil seal. | Leak check after running the engine reported as “good.” |\n| 103806 | Same location as 103805 (front lower crankcase near oil seal). | Crankshaft oil seal replaced per Lycoming instructions. |\n| 105248 | R/H engine backbone bolt leaking a small amount of oil. | Leak check later reported as “good.” |\n\n**Limitations**  \nThese five records represent only a subset of the aircraft’s maintenance history; they do not capture every occurrence of oil‑leak issues, nor do they provide a complete picture of all possible leak sources or long‑term outcomes. Additional records would be needed for a comprehensive assessment.",
+    "citation_check": {
+        "cited_record_ids": [],
+        "valid_cited_record_ids": [],
+        "invalid_cited_record_ids": [],
+        "citation_integrity_pass": true,
+        "has_at_least_one_citation": false
+    },
+    "sources": [
+        {
+            "record_id": "101101",
+            "reranker_score": 4.672189712524414,
+            "problem_text": "OIL LEAK EVIDENCE ON R/H SIDE OF ENGINE.",
+            "action_text": "WASHED ENGINE, FOUND CYLINDER OIL RETURN LINE CLAMPS LO",
+            "source_text": "OIL LEAK EVIDENCE ON RIGHT-HAND SIDE OF ENGINE. WASHED ENGINE, FOUND CYLINDER OIL RETURN LINE CLAMPS LOOSE"
+        },
+        {
+            "record_id": "101244",
+            "reranker_score": 4.4678192138671875,
+            "problem_text": "R/H ENGINE OIL RETURN LINES ARE LEAKING.",
+            "action_text": "LEAK CHECK GOOD.",
+            "source_text": "RIGHT-HAND ENGINE OIL RETURN LINES ARE LEAKING. LEAK CHECK GOOD."
+        },
+        {
+            "record_id": "103805",
+            "reranker_score": 4.099071979522705,
+            "problem_text": "OIL LEAK AT FRONT LOWER PORTION OF CRANKCASE, NEAR OIL SEAL.",
+            "action_text": "RAN ENGINE, LEAK CK GOOD.",
+            "source_text": "OIL LEAK AT FRONT LOWER PORTION OF CRANKCASE, NEAR OIL SEAL. RAN ENGINE, LEAK CHECK GOOD."
+        },
+        {
+            "record_id": "103806",
+            "reranker_score": 3.4351863861083984,
+            "problem_text": "OIL LEAK AT FRONT LOWER PORTION OF CRANKCASE, NEAR OIL SEAL.",
+            "action_text": "REPLACED CRANKSHAFT OIL SEAL IAW LYCOMING . REI",
+            "source_text": "OIL LEAK AT FRONT LOWER PORTION OF CRANKCASE, NEAR OIL SEAL. REPLACED CRANKSHAFT OIL SEAL IN ACCORDANCE WITH LYCOMING ."
+        },
+        {
+            "record_id": "105248",
+            "reranker_score": 3.1579599380493164,
+            "problem_text": "R/H ENG BACKBONE BOLT LEAKS A LITTLE OIL.",
+            "action_text": "LEAK CK GOOD.",
+            "source_text": "RIGHT-HAND ENGINE BACKBONE BOLT LEAKS A LITTLE OIL. LEAK CHECK GOOD."
+        }
+    ],
+    "disclaimer": "Historical record retrieval and summarization only. Not approved maintenance instructions, diagnosis, airworthiness determination, or authorization to return an aircraft to service."
+}

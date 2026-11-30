@@ -1,0 +1,49 @@
+{
+    "record_id": "100001",
+    "model": "openai/gpt-oss-120b",
+    "generated_at_utc": "2026-11-30T12:28:21.222887+00:00",
+    "source": {
+        "problem_text": "ENGINE IDLE OVERRIDE KILLED ENGINE.",
+        "action_text": "TRIED TO ADJUST IDLE SEVERAL TIMES, WOULDN'T ADJUST.",
+        "cleaned_text": "ENGINE IDLE OVERRIDE KILLED ENGINE. TRIED TO ADJUST IDLE SEVERAL TIMES, WOULDN'T ADJUST."
+    },
+    "generated_report": {
+        "record_id": "100001",
+        "problem_summary": "Engine idle override caused engine shutdown.",
+        "action_summary": "Multiple attempts were made to adjust idle, but adjustments were unsuccessful.",
+        "components_mentioned": [
+            "ENGINE"
+        ],
+        "facts_from_source": [
+            "Engine idle override killed engine.",
+            "Tried to adjust idle several times, wouldn't adjust."
+        ],
+        "missing_information": [
+            "Specific cause of the idle override",
+            "Engine model/type",
+            "Exact idle settings or values",
+            "Part numbers or components involved in the idle control system",
+            "Diagnostic measurements or test results",
+            "Outcome of the attempted adjustments",
+            "Any corrective maintenance performed or required"
+        ],
+        "uncertainty_note": "All statements are limited to the information explicitly provided in the source text."
+    },
+    "basic_consistency_checks": {
+        "record_id_matches": true,
+        "problem_summary_not_empty": true,
+        "action_summary_not_empty": true,
+        "facts_list_is_list": true,
+        "components_list_is_list": true,
+        "missing_information_is_list": true
+    },
+    "human_evaluation": {
+        "problem_summary_grounding": 2,
+        "action_summary_grounding": 2,
+        "components_grounding": 2,
+        "facts_grounding": 2,
+        "unsupported_claims_found": 0,
+        "reviewer_notes": "Compared generated report against original MaintNet record 100001. All listed facts are supported by the source."
+    },
+    "disclaimer": "AI-generated documentation summary only. Not an approved maintenance instruction, diagnosis, or airworthiness determination."
+}

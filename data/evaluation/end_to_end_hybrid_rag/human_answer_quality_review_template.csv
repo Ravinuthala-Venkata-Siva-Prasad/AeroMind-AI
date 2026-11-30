@@ -1,0 +1,16 @@
+query,answer,factual_grounding_1_to_5,citation_support_1_to_5,relevance_1_to_5,completeness_1_to_5,unsupported_claim_count,reviewer_notes,reviewed_by,review_date
+What do the historical maintenance records say about engine oil leaks?,"**Summary**  
+The retrieved maintenance entries document several instances of oil‑leak complaints on the aircraft’s engines. Leaks were reported on the right‑hand (R/H) side of the engine, on oil‑return lines, at a crankcase seal location, and on a backbone bolt. In some cases the leak was verified as “good” (i.e., not present on re‑check), while one record shows a seal replacement to correct a confirmed leak.
+
+**Record examples**
+
+| Record ID | Reported leak location / finding | Follow‑up action |
+|-----------|----------------------------------|------------------|
+| 101101 | Oil leak evidence on the R/H side; loose cylinder oil‑return line clamps identified after washing the engine. | No repair action recorded beyond the observation. |
+| 101244 | R/H engine oil‑return lines were leaking. | Leak check later reported as “good.” |
+| 103805 | Oil leak at the front lower portion of the crankcase, near the oil seal. | Leak check after running the engine reported as “good.” |
+| 103806 | Same location as 103805 (front lower crankcase near oil seal). | Crankshaft oil seal replaced per Lycoming instructions. |
+| 105248 | R/H engine backbone bolt leaking a small amount of oil. | Leak check later reported as “good.” |
+
+**Limitations**  
+These five records represent only a subset of the aircraft’s maintenance history; they do not capture every occurrence of oil‑leak issues, nor do they provide a complete picture of all possible leak sources or long‑term outcomes. Additional records would be needed for a comprehensive assessment.",,,,,,,,

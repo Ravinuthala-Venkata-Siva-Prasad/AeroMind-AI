@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AeroMind AI research demonstration for predictive maintenance and historical maintenance-record search.">
+  <title>AeroMind AI | Predictive Maintenance</title>
+  <link rel="stylesheet" href="/app/css/styles.css">
+  <script src="/app/js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/app/" aria-label="AeroMind AI home">
+        <span class="brand-mark">A</span>
+        <span><strong>AeroMind AI</strong><small>Aircraft Predictive Maintenance</small></span>
+      </a>
+      <div class="topbar-right"><span class="environment-dot"></span><span id="api-status">Checking API…</span><a class="docs-link" href="/api/docs" target="_blank" rel="noreferrer">API Docs ↗</a></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">AI-POWERED MAINTENANCE RESEARCH PLATFORM</div>
+        <h1>Understand engine health.<br><span>Explore maintenance history.</span></h1>
+        <p>Combine an LSTM Remaining Useful Life estimate with hybrid search across historical aviation maintenance records.</p>
+        <div class="hero-note"><span>ⓘ</span> Research demo using NASA C-MAPSS FD001 and MaintNet records. Not approved for operational maintenance decisions.</div>
+      </section>
+
+      <section class="status-grid" aria-label="Service status">
+        <article class="status-card"><div class="status-label">API SERVICE</div><div class="status-value" id="health-value">Checking</div><div class="status-foot" id="health-detail">Connecting to backend</div></article>
+        <article class="status-card"><div class="status-label">RUL MODEL</div><div class="status-value" id="rul-value">Checking</div><div class="status-foot" id="rul-detail">LSTM · FD001</div></article>
+        <article class="status-card"><div class="status-label">HYBRID RAG</div><div class="status-value" id="rag-value">Checking</div><div class="status-foot" id="rag-detail">FAISS + BM25 + reranker</div></article>
+        <article class="status-card"><div class="status-label">MAINTENANCE RECORDS</div><div class="status-value">6,169</div><div class="status-foot">Indexed MaintNet records</div></article>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading"><div><div class="eyebrow">WORKSPACE</div><h2>Maintenance intelligence</h2></div><span class="live-tag"><span></span> Connected services</span></div>
+
+        <div class="tabs" role="tablist" aria-label="Maintenance tools">
+          <button class="tab active" id="tab-rul" role="tab" aria-selected="true" aria-controls="panel-rul" data-tab="rul">RUL Prediction</button>
+          <button class="tab" id="tab-rag" role="tab" aria-selected="false" aria-controls="panel-rag" data-tab="rag">Maintenance RAG</button>
+          <button class="tab" id="tab-combined" role="tab" aria-selected="false" aria-controls="panel-combined" data-tab="combined">Combined Insights</button>
+        </div>
+
+        <section class="tool-panel active" id="panel-rul" role="tabpanel" aria-labelledby="tab-rul">
+          <div class="panel-intro"><div class="icon-tile blue">◷</div><div><h3>Remaining Useful Life prediction</h3><p>Estimate RUL for an engine in the NASA C-MAPSS FD001 test split.</p></div></div>
+          <form id="rul-form" class="query-form">
+            <label for="engine-id">Engine ID <span>Choose an engine from the FD001 test set (1–100)</span></label>
+            <div class="form-row"><input id="engine-id" name="engine_id" type="number" min="1" max="100" value="1" required><button class="primary-button" type="submit">Predict RUL <span>→</span></button></div>
+          </form>
+          <div id="rul-result" class="result-area empty-state">Your prediction will appear here.</div>
+        </section>
+
+        <section class="tool-panel" id="panel-rag" role="tabpanel" aria-labelledby="tab-rag" hidden>
+          <div class="panel-intro"><div class="icon-tile purple">⌕</div><div><h3>Search historical maintenance records</h3><p>Ask a question about the MaintNet aviation maintenance dataset.</p></div></div>
+          <form id="rag-form" class="query-form">
+            <label for="rag-question">Your question</label>
+            <textarea id="rag-question" rows="3" minlength="5" maxlength="2000" placeholder="e.g. Which historical maintenance records report engine oil leaks?" required></textarea>
+            <div class="form-row bottom-row"><label class="top-k-label" for="rag-top-k">Sources to retrieve <select id="rag-top-k"><option>3</option><option selected>5</option><option>10</option><option>15</option><option>20</option></select></label><button class="primary-button" type="submit">Search records <span>→</span></button></div>
+          </form>
+          <div id="rag-result" class="result-area empty-state">Ask a question to retrieve records and generate a source-grounded summary.</div>
+        </section>
+
+        <section class="tool-panel" id="panel-combined" role="tabpanel" aria-labelledby="tab-combined" hidden>
+          <div class="panel-intro"><div class="icon-tile teal">✧</div><div><h3>Combined maintenance insights</h3><p>Run an FD001 RUL estimate and a MaintNet historical-record search in one request.</p></div></div>
+          <form id="combined-form" class="query-form">
+            <div class="form-row combined-fields"><div class="field-grow"><label for="combined-engine">Engine ID <span>FD001 test engine, 1–100</span></label><input id="combined-engine" type="number" min="1" max="100" value="1" required></div></div>
+            <label for="combined-question">Maintenance question</label>
+            <textarea id="combined-question" rows="3" minlength="5" maxlength="2000" placeholder="e.g. What do historical records say about oil leaks?" required></textarea>
+            <div class="form-row bottom-row"><label class="top-k-label" for="combined-top-k">Sources <select id="combined-top-k"><option>3</option><option selected>5</option><option>10</option></select></label><button class="primary-button" type="submit">Generate insights <span>→</span></button></div>
+          </form>
+          <div id="combined-result" class="result-area empty-state">Combined RUL and RAG results will appear here.</div>
+        </section>
+      </section>
+
+      <section class="about-grid">
+        <article class="about-card"><div class="about-number">01</div><h3>Predictive modelling</h3><p>PyTorch LSTM trained on NASA C-MAPSS FD001 sensor sequences. Uses the final 30 observed cycles for the selected test engine.</p></article>
+        <article class="about-card"><div class="about-number">02</div><h3>Hybrid retrieval</h3><p>FAISS semantic search and BM25 lexical retrieval are combined with weighted Reciprocal Rank Fusion and CrossEncoder reranking.</p></article>
+        <article class="about-card"><div class="about-number">03</div><h3>Grounded summaries</h3><p>Groq generates concise summaries from retrieved MaintNet records, with record-ID citations and source previews.</p></article>
+      </section>
+    </main>
+
+    <footer><span>© AeroMind AI · Research prototype</span><span>FastAPI · PyTorch · FAISS · Groq</span></footer>
+  </div>
+</body>
+</html>
