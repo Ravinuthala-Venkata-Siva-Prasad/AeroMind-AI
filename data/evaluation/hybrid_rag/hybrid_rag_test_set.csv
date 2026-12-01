@@ -1,4 +1,4 @@
-query,relevant_record_ids,review_notes
-Which historical maintenance records describe engine oil leaks?,100410;100524;101100;101101;101174;101175;101244;101245;101562;101563;101886;102217;103117;103120;103159;103302;103570;103862;103863;104671;104681;104778,Records manually identified as describing engine oil leaks.
-Which maintenance records report engine overtemperature?,105055,Record 105055 explicitly reports right-hand engine OVER TEMP at 503 F.
-Which historical records describe spark plug fouling?,100004,Record 100004 explicitly reports cylinder 2 lower plug fouled.
+﻿"query","relevant_record_ids","review_notes"
+"Which historical maintenance records describe engine oil leaks?","100410;100524;101100;101101;101174;101175;101244;101245;101562;101563;101886;102217;103117;103120;103159;103302;103570;103862;103863;104671;104681;104778;103805;103806;105248","Records manually identified as describing engine oil leaks. Additional records 103805, 103806, and 105248 verified against source records."
+"Which maintenance records report engine overtemperature?","105055","Record 105055 explicitly reports right-hand engine OVER TEMP at 503 F."
+"Which historical records describe spark plug fouling?","100004","Record 100004 explicitly reports cylinder 2 lower plug fouled."

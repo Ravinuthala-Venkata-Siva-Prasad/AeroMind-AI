@@ -1,0 +1,741 @@
+{
+  "project": "AeroMind AI",
+  "api_base_url": "http://127.0.0.1:8000",
+  "generated_at_unix": 1796101649,
+  "rul_evaluation": {
+    "status": "completed",
+    "dataset": "data\\raw\\CMAPSSData\\RUL_FD001.txt",
+    "number_of_engines": 100,
+    "model_endpoint": "/api/predict/rul",
+    "metrics": {
+      "MAE_cycles": 17.64823,
+      "RMSE_cycles": 25.780999,
+      "R2": 0.615107
+    },
+    "per_engine": [
+      {
+        "engine_id": 1,
+        "actual_rul": 112.0,
+        "predicted_rul": 152.805,
+        "absolute_error": 40.805
+      },
+      {
+        "engine_id": 2,
+        "actual_rul": 98.0,
+        "predicted_rul": 154.519,
+        "absolute_error": 56.519
+      },
+      {
+        "engine_id": 3,
+        "actual_rul": 69.0,
+        "predicted_rul": 51.993,
+        "absolute_error": 17.007
+      },
+      {
+        "engine_id": 4,
+        "actual_rul": 82.0,
+        "predicted_rul": 96.387,
+        "absolute_error": 14.387
+      },
+      {
+        "engine_id": 5,
+        "actual_rul": 91.0,
+        "predicted_rul": 133.813,
+        "absolute_error": 42.813
+      },
+      {
+        "engine_id": 6,
+        "actual_rul": 93.0,
+        "predicted_rul": 131.307,
+        "absolute_error": 38.307
+      },
+      {
+        "engine_id": 7,
+        "actual_rul": 91.0,
+        "predicted_rul": 79.694,
+        "absolute_error": 11.306
+      },
+      {
+        "engine_id": 8,
+        "actual_rul": 95.0,
+        "predicted_rul": 138.908,
+        "absolute_error": 43.908
+      },
+      {
+        "engine_id": 9,
+        "actual_rul": 111.0,
+        "predicted_rul": 151.243,
+        "absolute_error": 40.243
+      },
+      {
+        "engine_id": 10,
+        "actual_rul": 96.0,
+        "predicted_rul": 68.987,
+        "absolute_error": 27.013
+      },
+      {
+        "engine_id": 11,
+        "actual_rul": 97.0,
+        "predicted_rul": 74.624,
+        "absolute_error": 22.376
+      },
+      {
+        "engine_id": 12,
+        "actual_rul": 124.0,
+        "predicted_rul": 76.304,
+        "absolute_error": 47.696
+      },
+      {
+        "engine_id": 13,
+        "actual_rul": 95.0,
+        "predicted_rul": 57.933,
+        "absolute_error": 37.067
+      },
+      {
+        "engine_id": 14,
+        "actual_rul": 107.0,
+        "predicted_rul": 115.96,
+        "absolute_error": 8.96
+      },
+      {
+        "engine_id": 15,
+        "actual_rul": 83.0,
+        "predicted_rul": 121.618,
+        "absolute_error": 38.618
+      },
+      {
+        "engine_id": 16,
+        "actual_rul": 84.0,
+        "predicted_rul": 82.809,
+        "absolute_error": 1.191
+      },
+      {
+        "engine_id": 17,
+        "actual_rul": 50.0,
+        "predicted_rul": 48.171,
+        "absolute_error": 1.829
+      },
+      {
+        "engine_id": 18,
+        "actual_rul": 28.0,
+        "predicted_rul": 27.778,
+        "absolute_error": 0.222
+      },
+      {
+        "engine_id": 19,
+        "actual_rul": 87.0,
+        "predicted_rul": 128.269,
+        "absolute_error": 41.269
+      },
+      {
+        "engine_id": 20,
+        "actual_rul": 16.0,
+        "predicted_rul": 16.097,
+        "absolute_error": 0.097
+      },
+      {
+        "engine_id": 21,
+        "actual_rul": 57.0,
+        "predicted_rul": 63.592,
+        "absolute_error": 6.592
+      },
+      {
+        "engine_id": 22,
+        "actual_rul": 111.0,
+        "predicted_rul": 139.076,
+        "absolute_error": 28.076
+      },
+      {
+        "engine_id": 23,
+        "actual_rul": 113.0,
+        "predicted_rul": 158.663,
+        "absolute_error": 45.663
+      },
+      {
+        "engine_id": 24,
+        "actual_rul": 20.0,
+        "predicted_rul": 17.083,
+        "absolute_error": 2.917
+      },
+      {
+        "engine_id": 25,
+        "actual_rul": 145.0,
+        "predicted_rul": 150.639,
+        "absolute_error": 5.639
+      },
+      {
+        "engine_id": 26,
+        "actual_rul": 119.0,
+        "predicted_rul": 119.67,
+        "absolute_error": 0.67
+      },
+      {
+        "engine_id": 27,
+        "actual_rul": 66.0,
+        "predicted_rul": 84.933,
+        "absolute_error": 18.933
+      },
+      {
+        "engine_id": 28,
+        "actual_rul": 97.0,
+        "predicted_rul": 123.534,
+        "absolute_error": 26.534
+      },
+      {
+        "engine_id": 29,
+        "actual_rul": 90.0,
+        "predicted_rul": 99.943,
+        "absolute_error": 9.943
+      },
+      {
+        "engine_id": 30,
+        "actual_rul": 115.0,
+        "predicted_rul": 108.471,
+        "absolute_error": 6.529
+      },
+      {
+        "engine_id": 31,
+        "actual_rul": 8.0,
+        "predicted_rul": 11.852,
+        "absolute_error": 3.852
+      },
+      {
+        "engine_id": 32,
+        "actual_rul": 48.0,
+        "predicted_rul": 50.19,
+        "absolute_error": 2.19
+      },
+      {
+        "engine_id": 33,
+        "actual_rul": 106.0,
+        "predicted_rul": 145.728,
+        "absolute_error": 39.728
+      },
+      {
+        "engine_id": 34,
+        "actual_rul": 7.0,
+        "predicted_rul": 8.616,
+        "absolute_error": 1.616
+      },
+      {
+        "engine_id": 35,
+        "actual_rul": 11.0,
+        "predicted_rul": 8.337,
+        "absolute_error": 2.663
+      },
+      {
+        "engine_id": 36,
+        "actual_rul": 19.0,
+        "predicted_rul": 22.01,
+        "absolute_error": 3.01
+      },
+      {
+        "engine_id": 37,
+        "actual_rul": 21.0,
+        "predicted_rul": 21.256,
+        "absolute_error": 0.256
+      },
+      {
+        "engine_id": 38,
+        "actual_rul": 50.0,
+        "predicted_rul": 52.531,
+        "absolute_error": 2.531
+      },
+      {
+        "engine_id": 39,
+        "actual_rul": 142.0,
+        "predicted_rul": 136.237,
+        "absolute_error": 5.763
+      },
+      {
+        "engine_id": 40,
+        "actual_rul": 28.0,
+        "predicted_rul": 31.579,
+        "absolute_error": 3.579
+      },
+      {
+        "engine_id": 41,
+        "actual_rul": 18.0,
+        "predicted_rul": 20.092,
+        "absolute_error": 2.092
+      },
+      {
+        "engine_id": 42,
+        "actual_rul": 10.0,
+        "predicted_rul": 11.37,
+        "absolute_error": 1.37
+      },
+      {
+        "engine_id": 43,
+        "actual_rul": 59.0,
+        "predicted_rul": 75.201,
+        "absolute_error": 16.201
+      },
+      {
+        "engine_id": 44,
+        "actual_rul": 109.0,
+        "predicted_rul": 100.754,
+        "absolute_error": 8.246
+      },
+      {
+        "engine_id": 45,
+        "actual_rul": 114.0,
+        "predicted_rul": 85.483,
+        "absolute_error": 28.517
+      },
+      {
+        "engine_id": 46,
+        "actual_rul": 47.0,
+        "predicted_rul": 48.376,
+        "absolute_error": 1.376
+      },
+      {
+        "engine_id": 47,
+        "actual_rul": 135.0,
+        "predicted_rul": 123.253,
+        "absolute_error": 11.747
+      },
+      {
+        "engine_id": 48,
+        "actual_rul": 92.0,
+        "predicted_rul": 116.864,
+        "absolute_error": 24.864
+      },
+      {
+        "engine_id": 49,
+        "actual_rul": 21.0,
+        "predicted_rul": 17.883,
+        "absolute_error": 3.117
+      },
+      {
+        "engine_id": 50,
+        "actual_rul": 79.0,
+        "predicted_rul": 73.531,
+        "absolute_error": 5.469
+      },
+      {
+        "engine_id": 51,
+        "actual_rul": 114.0,
+        "predicted_rul": 118.684,
+        "absolute_error": 4.684
+      },
+      {
+        "engine_id": 52,
+        "actual_rul": 29.0,
+        "predicted_rul": 31.848,
+        "absolute_error": 2.848
+      },
+      {
+        "engine_id": 53,
+        "actual_rul": 26.0,
+        "predicted_rul": 30.17,
+        "absolute_error": 4.17
+      },
+      {
+        "engine_id": 54,
+        "actual_rul": 97.0,
+        "predicted_rul": 131.643,
+        "absolute_error": 34.643
+      },
+      {
+        "engine_id": 55,
+        "actual_rul": 137.0,
+        "predicted_rul": 134.223,
+        "absolute_error": 2.777
+      },
+      {
+        "engine_id": 56,
+        "actual_rul": 15.0,
+        "predicted_rul": 16.825,
+        "absolute_error": 1.825
+      },
+      {
+        "engine_id": 57,
+        "actual_rul": 103.0,
+        "predicted_rul": 124.366,
+        "absolute_error": 21.366
+      },
+      {
+        "engine_id": 58,
+        "actual_rul": 37.0,
+        "predicted_rul": 46.946,
+        "absolute_error": 9.946
+      },
+      {
+        "engine_id": 59,
+        "actual_rul": 114.0,
+        "predicted_rul": 125.48,
+        "absolute_error": 11.48
+      },
+      {
+        "engine_id": 60,
+        "actual_rul": 100.0,
+        "predicted_rul": 116.496,
+        "absolute_error": 16.496
+      },
+      {
+        "engine_id": 61,
+        "actual_rul": 21.0,
+        "predicted_rul": 28.142,
+        "absolute_error": 7.142
+      },
+      {
+        "engine_id": 62,
+        "actual_rul": 54.0,
+        "predicted_rul": 42.722,
+        "absolute_error": 11.278
+      },
+      {
+        "engine_id": 63,
+        "actual_rul": 72.0,
+        "predicted_rul": 88.736,
+        "absolute_error": 16.736
+      },
+      {
+        "engine_id": 64,
+        "actual_rul": 28.0,
+        "predicted_rul": 25.891,
+        "absolute_error": 2.109
+      },
+      {
+        "engine_id": 65,
+        "actual_rul": 128.0,
+        "predicted_rul": 167.584,
+        "absolute_error": 39.584
+      },
+      {
+        "engine_id": 66,
+        "actual_rul": 14.0,
+        "predicted_rul": 18.996,
+        "absolute_error": 4.996
+      },
+      {
+        "engine_id": 67,
+        "actual_rul": 77.0,
+        "predicted_rul": 169.173,
+        "absolute_error": 92.173
+      },
+      {
+        "engine_id": 68,
+        "actual_rul": 8.0,
+        "predicted_rul": 11.225,
+        "absolute_error": 3.225
+      },
+      {
+        "engine_id": 69,
+        "actual_rul": 121.0,
+        "predicted_rul": 137.972,
+        "absolute_error": 16.972
+      },
+      {
+        "engine_id": 70,
+        "actual_rul": 94.0,
+        "predicted_rul": 110.619,
+        "absolute_error": 16.619
+      },
+      {
+        "engine_id": 71,
+        "actual_rul": 118.0,
+        "predicted_rul": 111.314,
+        "absolute_error": 6.686
+      },
+      {
+        "engine_id": 72,
+        "actual_rul": 50.0,
+        "predicted_rul": 63.646,
+        "absolute_error": 13.646
+      },
+      {
+        "engine_id": 73,
+        "actual_rul": 131.0,
+        "predicted_rul": 109.565,
+        "absolute_error": 21.435
+      },
+      {
+        "engine_id": 74,
+        "actual_rul": 126.0,
+        "predicted_rul": 129.882,
+        "absolute_error": 3.882
+      },
+      {
+        "engine_id": 75,
+        "actual_rul": 113.0,
+        "predicted_rul": 137.98,
+        "absolute_error": 24.98
+      },
+      {
+        "engine_id": 76,
+        "actual_rul": 10.0,
+        "predicted_rul": 10.514,
+        "absolute_error": 0.514
+      },
+      {
+        "engine_id": 77,
+        "actual_rul": 34.0,
+        "predicted_rul": 23.719,
+        "absolute_error": 10.281
+      },
+      {
+        "engine_id": 78,
+        "actual_rul": 107.0,
+        "predicted_rul": 185.664,
+        "absolute_error": 78.664
+      },
+      {
+        "engine_id": 79,
+        "actual_rul": 63.0,
+        "predicted_rul": 116.608,
+        "absolute_error": 53.608
+      },
+      {
+        "engine_id": 80,
+        "actual_rul": 90.0,
+        "predicted_rul": 99.913,
+        "absolute_error": 9.913
+      },
+      {
+        "engine_id": 81,
+        "actual_rul": 8.0,
+        "predicted_rul": 7.234,
+        "absolute_error": 0.766
+      },
+      {
+        "engine_id": 82,
+        "actual_rul": 9.0,
+        "predicted_rul": 11.955,
+        "absolute_error": 2.955
+      },
+      {
+        "engine_id": 83,
+        "actual_rul": 137.0,
+        "predicted_rul": 211.328,
+        "absolute_error": 74.328
+      },
+      {
+        "engine_id": 84,
+        "actual_rul": 58.0,
+        "predicted_rul": 81.016,
+        "absolute_error": 23.016
+      },
+      {
+        "engine_id": 85,
+        "actual_rul": 118.0,
+        "predicted_rul": 166.414,
+        "absolute_error": 48.414
+      },
+      {
+        "engine_id": 86,
+        "actual_rul": 89.0,
+        "predicted_rul": 140.457,
+        "absolute_error": 51.457
+      },
+      {
+        "engine_id": 87,
+        "actual_rul": 116.0,
+        "predicted_rul": 125.3,
+        "absolute_error": 9.3
+      },
+      {
+        "engine_id": 88,
+        "actual_rul": 115.0,
+        "predicted_rul": 131.608,
+        "absolute_error": 16.608
+      },
+      {
+        "engine_id": 89,
+        "actual_rul": 136.0,
+        "predicted_rul": 129.239,
+        "absolute_error": 6.761
+      },
+      {
+        "engine_id": 90,
+        "actual_rul": 28.0,
+        "predicted_rul": 31.227,
+        "absolute_error": 3.227
+      },
+      {
+        "engine_id": 91,
+        "actual_rul": 38.0,
+        "predicted_rul": 24.781,
+        "absolute_error": 13.219
+      },
+      {
+        "engine_id": 92,
+        "actual_rul": 20.0,
+        "predicted_rul": 21.407,
+        "absolute_error": 1.407
+      },
+      {
+        "engine_id": 93,
+        "actual_rul": 85.0,
+        "predicted_rul": 46.201,
+        "absolute_error": 38.799
+      },
+      {
+        "engine_id": 94,
+        "actual_rul": 55.0,
+        "predicted_rul": 71.875,
+        "absolute_error": 16.875
+      },
+      {
+        "engine_id": 95,
+        "actual_rul": 128.0,
+        "predicted_rul": 142.183,
+        "absolute_error": 14.183
+      },
+      {
+        "engine_id": 96,
+        "actual_rul": 137.0,
+        "predicted_rul": 126.127,
+        "absolute_error": 10.873
+      },
+      {
+        "engine_id": 97,
+        "actual_rul": 82.0,
+        "predicted_rul": 80.264,
+        "absolute_error": 1.736
+      },
+      {
+        "engine_id": 98,
+        "actual_rul": 59.0,
+        "predicted_rul": 72.165,
+        "absolute_error": 13.165
+      },
+      {
+        "engine_id": 99,
+        "actual_rul": 117.0,
+        "predicted_rul": 134.43,
+        "absolute_error": 17.43
+      },
+      {
+        "engine_id": 100,
+        "actual_rul": 20.0,
+        "predicted_rul": 15.69,
+        "absolute_error": 4.31
+      }
+    ]
+  },
+  "rag_evaluation": {
+    "status": "completed",
+    "dataset": "data\\evaluation\\rag_dataset.csv",
+    "metrics": {
+      "Precision@5": 0.466667,
+      "Recall@5": 0.733333,
+      "MRR": 1.0,
+      "HitRate@5": 1.0,
+      "evaluated_queries": 3
+    },
+    "human_reviewed_answer_metrics": {
+      "faithfulness": {
+        "mean_score_0_to_1": null,
+        "number_of_human_ratings": 0
+      },
+      "answer_correctness": {
+        "mean_score_0_to_1": null,
+        "number_of_human_ratings": 0
+      },
+      "answer_relevance": {
+        "mean_score_0_to_1": null,
+        "number_of_human_ratings": 0
+      },
+      "citation_precision": {
+        "mean_score_0_to_1": null,
+        "number_of_human_ratings": 0
+      }
+    },
+    "note": "Precision/Recall/MRR are valid only to the extent that relevant_record_ids in the CSV are complete and correctly labeled. ROUGE-L measures lexical overlap, not factual correctness. Human answer scores are averaged only when supplied in the CSV.",
+    "per_query": [
+      {
+        "query_number": 1,
+        "question": "Which historical maintenance records describe engine oil leaks?",
+        "relevant_record_ids": [
+          "100410",
+          "100524",
+          "101100",
+          "101101",
+          "101174",
+          "101175",
+          "101244",
+          "101245",
+          "101562",
+          "101563",
+          "101886",
+          "102217",
+          "103117",
+          "103120",
+          "103159",
+          "103302",
+          "103570",
+          "103805",
+          "103806",
+          "103862",
+          "103863",
+          "104671",
+          "104681",
+          "104778",
+          "105248"
+        ],
+        "retrieved_record_ids": [
+          "101101",
+          "101244",
+          "103805",
+          "103806",
+          "105248"
+        ],
+        "relevant_retrieved": 5,
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.2,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1,
+        "citation_integrity_pass": true,
+        "answer": "**Summary**  \nThe retrieved maintenance records that mention engine oil leaks are:\n\n| Record ID | Leak description (as recorded) |\n|-----------|---------------------------------|\n| 101101 | Evidence of an oil leak on the right‑hand side of the engine; loose cylinder oil return line clamps were found after washing the engine. |\n| 101244 | Right‑hand engine oil return lines were reported leaking; a leak check was performed and found satisfactory. |\n| 103805 | An oil leak was observed at the front lower portion of the crankcase, near the oil seal; a leak check after running the engine was reported as good. |\n| 103806 | Same location as 103805 (front lower crankcase near oil seal); the crankshaft oil seal was replaced. |\n| 105248 | The right‑hand engine backbone bolt was noted to leak a small amount of oil; a leak check was reported as good. |\n\n**Caveats**  \n- The answer is limited to the five records provided; other oil‑leak incidents may exist in the broader dataset but are not reflected here.  \n- The records give only the complaint and corrective action; they do not include detailed measurements, root‑cause analyses, or final airworthiness status.  \n\n**Citations**  \n- [Record ID: 101101]  \n- [Record ID: 101244]  \n- [Record ID: 103805]  \n- [Record ID: 103806]  \n- [Record ID: 105248]  "
+      },
+      {
+        "query_number": 2,
+        "question": "Which maintenance records report engine overtemperature?",
+        "relevant_record_ids": [
+          "105055"
+        ],
+        "retrieved_record_ids": [
+          "105055",
+          "105834",
+          "104681",
+          "100135",
+          "104399"
+        ],
+        "relevant_retrieved": 1,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1,
+        "citation_integrity_pass": true,
+        "answer": "**Records that explicitly mention an engine over‑temperature**\n\n- **Record 105055** – The problem/complaint is “R/H ENGINE OVER TEMP 503*.” The additional source text repeats that the right‑hand engine was over temperature at five hundred and three degrees and that a ground run was performed afterward. [Record ID: 105055]\n\n**Summary**\n\nAmong the five supplied maintenance entries, only Record 105055 reports an engine over‑temperature condition. The other records (105834, 104681, 100135, 104399) do not contain any reference to over‑temperature.  \n\n**Limitation**\n\nThis answer is limited to the five records provided; other records outside this set may also contain over‑temperature reports, but they are not represented here."
+      },
+      {
+        "query_number": 3,
+        "question": "Which historical records describe spark plug fouling?",
+        "relevant_record_ids": [
+          "100004"
+        ],
+        "retrieved_record_ids": [
+          "100004",
+          "105723",
+          "102100",
+          "106113",
+          "103007"
+        ],
+        "relevant_retrieved": 1,
+        "precision_at_k": 0.2,
+        "recall_at_k": 1.0,
+        "reciprocal_rank": 1.0,
+        "hit_at_k": 1,
+        "citation_integrity_pass": true,
+        "answer": "**Summary**  \nAmong the supplied maintenance entries, only one explicitly records spark‑plug fouling.\n\n**Record that describes fouling**  \n- *Record 100004*: During a post‑flight engine run‑up the crew “found cyl 2 lower plug fouled.” [Record ID: 100004]\n\n**Limitations**  \n- The answer is based solely on the five records provided. Other historical records not included here may also mention spark‑plug fouling."
+      }
+    ]
+  },
+  "api_health": {
+    "status": "healthy",
+    "timestamp": "2026-12-01T05:07:29.365942+00:00"
+  }
+}

@@ -1,0 +1,38 @@
+﻿{
+    "question":  "Which historical records describe spark plug fouling?",
+    "answer":  "**Summary**  \nAmong the supplied maintenance records, only one explicitly mentions sparkâplug fouling.\n\n**Record that describes fouling**  \n- **Recordâ¯100004** â The engine runâup revealed that the lower plug in cylinderâ¯2 was fouled.â¯[Record ID: 100004]\n\n**Limitations**  \n- The answer is based solely on the five records provided. Other historical records not included here may also describe sparkâplug fouling, but they are not part of this dataset.",
+    "sources":  [
+                    {
+                        "record_id":  "100004",
+                        "score":  0.7926892042160034,
+                        "problem_text":  "HAD ENGINE CHOKE \u0026 BRIEFLY LOSE POWER ON DEPARTURE. FULL THR",
+                        "action_text":  "PERFORMED ENGINE RUN UP, FOUND CYL 2 LOWER PLUG FOULED."
+                    },
+                    {
+                        "record_id":  "105723",
+                        "score":  -0.3856702446937561,
+                        "problem_text":  "R/H ENGINE RUNNING ROUGH. DURING RUN UP ENGINE WAS VIOLENTLY",
+                        "action_text":  "INSTALLED \u0026 TORQUED SPARK PLUGS. CONNECTED SPARK PLUG L"
+                    },
+                    {
+                        "record_id":  "102100",
+                        "score":  -1.142971396446228,
+                        "problem_text":  "SPARK PLUG CAP LOOSE ON #3 BOTTOM SPARK PLUG.",
+                        "action_text":  "TIGHTENED CAP ON #3 BOTTOM SPARK PLUG."
+                    },
+                    {
+                        "record_id":  "106113",
+                        "score":  -2.213263511657715,
+                        "problem_text":  "R/H ENG #3 CYL CRACKED BY LWR SPARK PLUG.",
+                        "action_text":  "REMOVED EXHAUST \u0026 STARTED REMOVAL OF BAFFLES, O/B BAFFL"
+                    },
+                    {
+                        "record_id":  "103007",
+                        "score":  -2.516430377960205,
+                        "problem_text":  "#3 CYL BAFFLING MISSING SPARK PLUG ACCESS PLUG.",
+                        "action_text":  "INSTALLED NEW SPARK PLUG ACCESS PLUG."
+                    }
+                ],
+    "citation_integrity_pass":  true,
+    "disclaimer":  "Historical-record search and summarization only. This is not approved maintenance data, a maintenance instruction, an airworthiness decision, or authorization to return an aircraft to service."
+}

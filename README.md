@@ -1,220 +1,529 @@
-# AeroMind AI — Aircraft Predictive Maintenance Research Platform
+# AeroMind AI
 
-AeroMind AI combines two research workflows:
+### Predictive Aircraft Maintenance Intelligence Platform
 
-1. **Remaining Useful Life (RUL):** a PyTorch LSTM trained on NASA C-MAPSS FD001 sensor sequences.
-2. **Historical maintenance-record search:** a Hybrid RAG pipeline over 6,169 MaintNet records using FAISS, BM25, weighted Reciprocal Rank Fusion, CrossEncoder reranking, and Groq answer generation.
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688)](https://fastapi.tiangolo.com/)
+[![PyTorch](https://img.shields.io/badge/Deep%20Learning-PyTorch-ee4c2c)](https://pytorch.org/)
+[![RAG](https://img.shields.io/badge/AI-Hybrid%20RAG-purple)](#retrieval-augmented-generation-rag)
+[![Status](https://img.shields.io/badge/Project-Research%20%2F%20Demo-orange)](#important-safety-and-scope)
 
-The project includes seven research notebooks, trained model artifacts, the FAISS index and metadata, a FastAPI backend, and an HTML/CSS/JavaScript frontend.
+AeroMind AI is an end-to-end research and demonstration platform that
+combines **Remaining Useful Life (RUL) prediction** with
+**retrieval-augmented generation (RAG)** to explore aircraft-engine
+predictive maintenance data and historical maintenance records.
 
-> **Safety boundary:** This is a research/portfolio demonstration. RUL output is a model estimate on the NASA C-MAPSS FD001 test split, not a live aircraft sensor reading. MaintNet answers summarize historical records only. Neither output is approved maintenance data, an instruction, an airworthiness determination, or authorization to return an aircraft to service.
+The project brings together two complementary capabilities:
 
-## 1. Project layout
+1.  **Predictive analytics:** estimates the remaining useful life of an
+    engine using a sequence-based deep-learning model trained on NASA
+    C-MAPSS FD001 data.
+2.  **Maintenance-record intelligence:** retrieves relevant historical
+    MaintNet records and uses a language model to produce a grounded,
+    source-linked summary.
 
-```text
-AeroMind-AI/
-├── data/
-│   ├── raw/CMAPSSData/
-│   ├── raw/maintenance_nlp/
-│   ├── processed/maintenance_nlp/
-│   ├── evaluation/
-│   └── processed/
-├── frontend/
-│   ├── index.html
-│   ├── css/styles.css
-│   └── js/app.js
-├── models/
-│   ├── trained/
-│   ├── rag/faiss_index/
-│   ├── hybrid_rag/
-│   └── nlp/
-├── notebooks/                 # 01–07 research notebooks
-├── src/aeromind/
-│   ├── api/                    # FastAPI app and routes
-│   ├── core/                   # settings and paths
-│   ├── schemas/                # request/response validation
-│   └── services/               # RUL, RAG, combined services
-├── tests/
-├── .env.example
-├── pyproject.toml
-└── README.md
+> **Important:** AeroMind AI is an educational/research prototype. It is
+> not an approved aircraft maintenance system, does not provide
+> maintenance instructions or airworthiness decisions, and must not be
+> used to operate, inspect, repair, or return an aircraft to service.
+
+------------------------------------------------------------------------
+
+## At a glance
+
+  ----------------------------------------------------------------------------
+  Area                                Implementation
+  ----------------------------------- ----------------------------------------
+  Predictive-maintenance dataset      NASA C-MAPSS FD001
+
+  Prediction target                   Remaining Useful Life (RUL), in cycles
+
+  Predictive model                    LSTM
+
+  Maintenance-record dataset          MaintNet
+
+  Retrieval                           FAISS dense retrieval + BM25 lexical
+                                      retrieval
+
+  Result fusion                       Reciprocal Rank Fusion (RRF)
+
+  Reranking                           `cross-encoder/ms-marco-MiniLM-L-6-v2`
+
+  LLM provider                        Groq
+
+  API                                 FastAPI
+
+  User interface                      HTML, CSS and JavaScript
+
+  Development environment             Python with `uv`
+
+  Evaluation                          Regression metrics, retrieval metrics,
+                                      human answer review and
+                                      citation-integrity checks
+  ----------------------------------------------------------------------------
+
+## Why this project?
+
+Aircraft maintenance information is spread across sensor measurements
+and historical maintenance records. These data sources support different
+analytical tasks:
+
+-   Sensor time-series data can be used to estimate how many operating
+    cycles remain before an engine reaches the defined end-of-life
+    condition in the dataset.
+-   Historical maintenance records can help a user find similar
+    previously recorded issues and review the actions documented in
+    those records.
+
+AeroMind AI demonstrates how predictive modelling and evidence-oriented
+retrieval can be combined in one application. It does **not** claim that
+a historical record is a diagnosis or that an RUL estimate predicts the
+failure time of a real aircraft engine.
+
+## System architecture
+
+``` mermaid
+flowchart TD
+    A[NASA C-MAPSS FD001] --> B[Preprocessing and sequence creation]
+    B --> C[LSTM RUL model]
+    C --> D[RUL prediction and regression evaluation]
+
+    E[MaintNet maintenance records] --> F[Text preprocessing]
+    F --> G[Document representation and indexing]
+    G --> H1[FAISS dense retrieval]
+    G --> H2[BM25 lexical retrieval]
+    H1 --> I[Reciprocal Rank Fusion]
+    H2 --> I
+    I --> J[Cross-Encoder reranking]
+    J --> K[Selected source records]
+    K --> L[Groq-hosted LLM]
+    L --> M[Grounded answer with record references]
+
+    D --> N[FastAPI application]
+    M --> N
+    N --> O[HTML / CSS / JavaScript interface]
 ```
 
-## 2. Requirements
+## Main capabilities
 
-- Windows 10/11 or Linux
-- Python 3.11
-- `uv`
-- Groq API key for generated RAG answers
-- Internet access on first run so Sentence Transformers and CrossEncoder models can be downloaded and cached
+### 1. Remaining Useful Life prediction
 
-The project was developed with a GPU-capable PyTorch environment. CPU fallback is supported, though first-time model loading and reranking may be slower.
+-   Uses NASA C-MAPSS FD001 engine run-to-failure data.
+-   Builds fixed-length time-series input sequences (30 cycles).
+-   Trains an LSTM-based regression model to estimate RUL.
+-   Evaluates predictions against the supplied FD001 test-set RUL
+    labels.
 
-## 3. Environment setup (PowerShell)
+**Reported test-set results**
 
-Open PowerShell in the project root:
+  ------------------------------------------------------------------------
+  Metric                                      Result How to interpret it
+  --------------------- ---------------------------- ---------------------
+  MAE                               **17.65 cycles** Mean absolute
+                                                     prediction error was
+                                                     about 17.65 cycles.
 
-```powershell
-uv sync --dev
-Copy-Item .env.example .env
-notepad .env
+  RMSE                              **25.78 cycles** Penalizes larger
+                                                     prediction errors
+                                                     more strongly than
+                                                     MAE.
+
+  R²                                      **0.6151** The model explains
+                                                     approximately 61.5%
+                                                     of the target
+                                                     variance on this
+                                                     evaluation set.
+  ------------------------------------------------------------------------
+
+These results are from the current FD001 evaluation run (100 test
+engines). They are dataset-specific experimental results, not a
+real-world aircraft reliability guarantee. They should be reproduced
+using the same preprocessing, model checkpoint and evaluation procedure
+before being used in a formal comparison.
+
+### 2. Retrieval-Augmented Generation (RAG)
+
+The maintenance-record question-answering workflow uses a hybrid
+retrieval pipeline:
+
+1.  **FAISS** retrieves semantically similar records using vector
+    similarity.
+2.  **BM25** retrieves records based on lexical term matching.
+3.  **Reciprocal Rank Fusion (RRF)** combines the ranked results.
+4.  A **CrossEncoder reranker** reorders candidate records for query
+    relevance.
+5.  The selected records are supplied to a **Groq-hosted language
+    model**.
+6.  The API returns an answer with source record IDs and a
+    citation-integrity status.
+
+The purpose of hybrid retrieval is to combine semantic matching with
+exact maintenance terminology and identifiers. The language model is
+instructed to answer from the retrieved evidence and to disclose the
+limits of the retrieved set.
+
+### 3. API and web application
+
+-   FastAPI exposes the application endpoints.
+-   The RAG query endpoint used during evaluation is
+    `POST /api/rag/query`.
+-   Health endpoint: `/api/health`.
+-   Interactive API documentation: `/api/docs`.
+-   The web interface uses HTML, CSS and JavaScript rather than
+    Streamlit.
+
+Local development URLs (when the API is running):
+
+  Resource            URL
+  ------------------- ------------------------------------
+  Web application     `http://127.0.0.1:8000/app/`
+  API documentation   `http://127.0.0.1:8000/api/docs`
+  Health check        `http://127.0.0.1:8000/api/health`
+
+------------------------------------------------------------------------
+
+## Evaluation methodology
+
+AeroMind AI is evaluated at multiple levels. This is important because a
+plausible generated answer alone does not prove that retrieval is good,
+that the answer is supported, or that the predictive model generalizes.
+
+### A. RUL regression evaluation
+
+The model is compared with the ground-truth RUL values supplied for NASA
+C-MAPSS FD001.
+
+-   **MAE:** average absolute difference between predicted and true RUL.
+-   **RMSE:** square root of the average squared prediction error;
+    larger errors have greater influence.
+-   **R²:** proportion of target variance explained by the model
+    relative to a mean-prediction baseline.
+
+Current results:
+
+  Metric     Current result
+  -------- ----------------
+  MAE        17.6482 cycles
+  RMSE       25.7810 cycles
+  R²                 0.6151
+
+### B. Retrieval evaluation
+
+The current API retrieval benchmark contains **3 labelled questions**,
+with a top-k value of 5. Relevant record IDs were manually labelled and
+checked against the MaintNet source records.
+
+  ------------------------------------------------------------------------
+  Metric                                      Result Meaning
+  --------------------- ---------------------------- ---------------------
+  Precision@5                             **46.67%** Average fraction of
+                                                     the five retrieved
+                                                     records that were
+                                                     labelled relevant.
+
+  Recall@5                                **73.33%** Average fraction of
+                                                     labelled relevant
+                                                     records retrieved in
+                                                     the top five.
+
+  MRR                                     **1.0000** The first relevant
+                                                     result was ranked
+                                                     first for each test
+                                                     question.
+
+  HitRate@5                                 **100%** At least one relevant
+                                                     record appeared in
+                                                     the top five for
+                                                     every test question.
+  ------------------------------------------------------------------------
+
+**Interpretation:** The current test queries all returned at least one
+relevant record, and the first relevant result was ranked first.
+However, precision and recall show that irrelevant records were also
+retrieved and that not all labelled relevant records appeared in the top
+five.
+
+**Evaluation limitation:** Three questions are a very small benchmark.
+These figures are preliminary and should not be treated as evidence of
+broad retrieval performance. Expand the benchmark with more
+representative questions, independently reviewed relevance labels, and
+additional edge cases before making comparative performance claims.
+
+### C. Human review of generated answers
+
+Three generated answers were checked against the original MaintNet
+records:
+
+-   Engine oil leaks
+-   Engine overtemperature
+-   Spark plug fouling
+
+Reviewers scored each answer from 1 to 5 on factual grounding, citation
+support, relevance and completeness.
+
+  Human-review dimension                          Average score
+  --------------------------------------------- ---------------
+  Factual grounding                                **5.00 / 5**
+  Citation support                                 **5.00 / 5**
+  Relevance                                        **5.00 / 5**
+  Completeness                                     **4.00 / 5**
+  **Overall mean across the four dimensions**      **4.75 / 5**
+
+The overall mean is the average of the four dimension averages. It is a
+small-sample, reviewer-assigned score---not an automated accuracy score
+or a statistically validated quality estimate.
+
+The review notes also recorded text-encoding/mojibake issues in
+generated answer output. This is a presentation-quality issue that
+should be fixed and retested.
+
+### D. Citation-integrity checks
+
+The API returns a `citation_integrity_pass` field. This check concerns
+citation/source-reference integrity; it does not establish that a
+generated statement is semantically correct. Semantic support was
+separately reviewed against the original records for the three sample
+questions.
+
+The project includes a citation-integrity summary file. Report an
+aggregate pass rate only after checking the actual contents of that
+summary; do not infer it from a single successful response.
+
+------------------------------------------------------------------------
+
+## Reproduce the evaluation
+
+Run the API locally before running the evaluation script. The following
+command uses the project evaluation script and the current test data:
+
+``` powershell
+uv run python reports/evaluate_aeromind.py `
+    --base-url "http://127.0.0.1:8000" `
+    --rul-ground-truth "data/raw/CMAPSSData/RUL_FD001.txt" `
+    --rag-dataset "data/evaluation/rag_dataset.csv" `
+    --top-k 5 `
+    --timeout 120 `
+    --output "reports/evaluation/aeromind_metrics.json"
 ```
 
-Add your own Groq key to `.env`:
+The RAG evaluation CSV is expected to contain:
 
-```env
-GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=openai/gpt-oss-120b
-APP_ENV=development
-DEBUG=false
+``` csv
+question,relevant_record_ids
 ```
 
-Do not commit `.env` or share it in a ZIP. If a key was previously included in an uploaded archive, revoke it and create a replacement key.
+`relevant_record_ids` should contain the manually reviewed relevant
+record IDs in the format expected by the evaluation script. Keep the
+relevance labels version-controlled and document any changes to them,
+because changing gold labels changes Precision@K and Recall@K.
 
-## 4. Start the application
+Human-review artefacts are stored in:
 
-```powershell
-$env:PYTHONPATH = "src"
-uv run uvicorn aeromind.api.main:app --app-dir src --host 127.0.0.1 --port 8000 --reload
+``` text
+data/evaluation/end_to_end_hybrid_rag/
+├── citation_integrity_summary.csv
+├── human_answer_quality_review_template.csv
+└── human_evaluation_summary.csv
 ```
 
-Open:
+The combined evaluation output is written to:
 
-- Frontend: http://127.0.0.1:8000/app/
-- API documentation: http://127.0.0.1:8000/api/docs
-- ReDoc: http://127.0.0.1:8000/api/redoc
-- Health: http://127.0.0.1:8000/api/health
-
-The first RUL request loads the checkpoint and scaler. The first RAG request loads the embedding model, FAISS index, BM25 corpus, CrossEncoder and Groq client. First-time RAG loading can take a while because model weights may need to download.
-
-## 5. API endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/health` | API health |
-| GET | `/api/info` | Application information |
-| GET | `/api/predict/status` | RUL artifact status |
-| POST | `/api/predict/rul` | FD001 test-engine RUL estimate |
-| GET | `/api/rag/status` | Hybrid RAG artifact status |
-| POST | `/api/rag/query` | Search and summarize MaintNet records |
-| POST | `/api/maintenance/insights` | Run RUL and RAG together |
-
-### RUL request
-
-```json
-{
-  "engine_id": 1
-}
+``` text
+reports/evaluation/aeromind_metrics.json
 ```
 
-The API selects the final 30 observed cycles for that engine in `data/raw/CMAPSSData/test_FD001.txt`, applies the saved scaler and feature order, and runs the saved LSTM checkpoint. Valid demo engine IDs are 1–100.
+------------------------------------------------------------------------
 
-### RAG request
+## Data sources
 
-```json
-{
-  "question": "Which historical maintenance records report engine oil leaks?",
-  "top_k": 5
-}
+### NASA C-MAPSS
+
+The RUL model uses the FD001 subset of NASA's Commercial Modular
+Aero-Propulsion System Simulation (C-MAPSS) dataset. The project uses
+the training data, test data and provided test-set RUL labels.
+
+Expected local files:
+
+``` text
+data/raw/CMAPSSData/
+├── train_FD001.txt
+├── test_FD001.txt
+└── RUL_FD001.txt
 ```
 
-The service reproduces the Notebook 07 flow: dense FAISS retrieval, BM25 retrieval, weighted RRF, CrossEncoder reranking, Groq generation and record-ID integrity checking.
+Use the original dataset documentation and terms when describing the
+benchmark. The simulated engine data should not be presented as live
+aircraft telemetry.
 
-### Combined request
+### MaintNet
 
-```json
-{
-  "engine_id": 1,
-  "question": "Which historical maintenance records report engine oil leaks?",
-  "top_k": 5
-}
+The RAG component uses a processed MaintNet maintenance-record dataset:
+
+``` text
+data/processed/maintenance_nlp/maintnet_nlp_processed.csv
 ```
 
-The combined route calls the RUL and RAG services independently and returns both outputs. It does not infer a causal relationship between the selected engine's RUL and the historical MaintNet records.
+The processed file used in the current evaluation contains 6,169 records
+and includes record identifiers, problem descriptions, action
+descriptions and processed text fields.
 
-## 6. Run tests
+Check the dataset's licence, terms of use, attribution requirements and
+redistribution permissions before publishing or committing the dataset.
+Do not upload data that you are not permitted to redistribute.
 
-In a second PowerShell terminal from the project root:
+------------------------------------------------------------------------
 
-```powershell
-$env:PYTHONPATH = "src"
-uv run pytest -q
+## Technology stack
+
+  -----------------------------------------------------------------------
+  Category                            Tools
+  ----------------------------------- -----------------------------------
+  Language                            Python
+
+  Deep learning                       PyTorch, LSTM
+
+  Predictive-maintenance data         NASA C-MAPSS FD001
+
+  Maintenance records                 MaintNet
+
+  Dense retrieval                     FAISS
+
+  Lexical retrieval                   BM25
+
+  Ranking fusion                      Reciprocal Rank Fusion
+
+  Reranking                           Sentence Transformers CrossEncoder
+
+  LLM                                 Groq API
+
+  Backend                             FastAPI
+
+  Frontend                            HTML, CSS, JavaScript
+
+  Environment and dependencies        `uv`
+
+  Evaluation                          MAE, RMSE, R², Precision@K,
+                                      Recall@K, MRR, HitRate@K and human
+                                      review
+  -----------------------------------------------------------------------
+
+## Run locally
+
+### Prerequisites
+
+-   Python version compatible with the project's pinned dependencies.
+-   `uv` installed.
+-   Access to the project datasets.
+-   A Groq API key for LLM-backed RAG responses.
+
+### Setup
+
+``` powershell
+git clone https://github.com/Ravinuthala-Venkata-Siva-Prasad/AeroMind-AI.git
+cd AeroMind-AI
+
+uv sync
 ```
 
-These tests cover route availability, frontend serving and request validation. They do not replace full model integration testing or expert review of generated answers.
+Set your Groq API key in the current PowerShell session (do not commit
+the key):
 
-## 7. Manual smoke tests
-
-```powershell
-# RUL status
-Invoke-RestMethod http://127.0.0.1:8000/api/predict/status
-
-# RUL prediction
-Invoke-RestMethod -Method Post `
-  -Uri http://127.0.0.1:8000/api/predict/rul `
-  -ContentType "application/json" `
-  -Body '{"engine_id":1}'
-
-# RAG query
-Invoke-RestMethod -Method Post `
-  -Uri http://127.0.0.1:8000/api/rag/query `
-  -ContentType "application/json" `
-  -Body '{"question":"Which historical maintenance records report engine oil leaks?","top_k":5}'
+``` powershell
+$env:GROQ_API_KEY = "YOUR_GROQ_API_KEY"
 ```
 
-## 8. Evaluation notes
+Start the API using the project's configured FastAPI/Uvicorn entry
+point. The exact module path depends on the current repository
+entry-point configuration. Once started, check:
 
-- FD001 test metrics from Notebook 02: MAE about 17.65 cycles, RMSE about 25.78 cycles, R² about 0.615, and NASA score about 15,963. These are benchmark results, not operational guarantees.
-- Hybrid RAG retrieval was evaluated with a small manually labelled query set. Reported recall/precision values are exploratory and should not be presented as broad production performance claims.
-- `citation_integrity_pass` verifies that cited record IDs are present in the retrieved source set. It does **not** prove that every generated sentence is semantically supported. Use human review for factual grounding, citation support, relevance, completeness and unsupported claims.
-
-## 9. Troubleshooting
-
-**`ModuleNotFoundError: aeromind`**
-
-```powershell
-$env:PYTHONPATH = "src"
+``` text
+http://127.0.0.1:8000/api/health
+http://127.0.0.1:8000/api/docs
 ```
 
-Run Uvicorn with `--app-dir src` as shown above.
+If the repository uses a different environment variable name or startup
+command, follow the current `.env.example`, project configuration and
+application entry point.
 
-**RAG status says not ready**
+------------------------------------------------------------------------
 
-Check that these files exist:
+## Repository evaluation artefacts
 
-- `models/rag/faiss_index/maintnet_faiss.index`
-- `models/rag/faiss_index/maintnet_metadata.csv`
-- `models/hybrid_rag/hybrid_rag_config.json`
+The evaluation files make the reported results auditable:
 
-Also confirm `.env` contains a valid `GROQ_API_KEY`.
+  ----------------------------------------------------------------------------------------------------------------------
+  File                                                                               Purpose
+  ---------------------------------------------------------------------------------- -----------------------------------
+  `reports/evaluation/aeromind_metrics.json`                                         Combined RUL and RAG evaluation
+                                                                                     output
 
-**RUL status says not ready**
+  `data/evaluation/rag_dataset.csv`                                                  RAG evaluation questions and
+                                                                                     relevance labels
 
-Check that these files exist:
+  `data/evaluation/hybrid_rag/hybrid_rag_test_set.csv`                               Hybrid retrieval test questions and
+                                                                                     relevant IDs
 
-- `models/trained/aeromind_fd001_lstm.pth`
-- `models/trained/aeromind_fd001_dl_scaler.joblib`
-- `models/trained/aeromind_fd001_dl_features.joblib`
-- `data/raw/CMAPSSData/test_FD001.txt`
+  `data/evaluation/end_to_end_hybrid_rag/human_answer_quality_review_template.csv`   Per-question human answer review
 
-**Port 8000 is busy**
+  `data/evaluation/end_to_end_hybrid_rag/human_evaluation_summary.csv`               Average human-review scores
 
-```powershell
-uv run uvicorn aeromind.api.main:app --app-dir src --port 8001 --reload
-```
+  `data/evaluation/end_to_end_hybrid_rag/citation_integrity_summary.csv`             Citation-integrity summary
 
-Then open `http://127.0.0.1:8001/app/`.
+  `data/processed/end_to_end_hybrid_rag/`                                            Saved example RAG responses
+  ----------------------------------------------------------------------------------------------------------------------
 
-## 10. Research notebooks
+These artefacts should be included in the repository only when they do
+not expose secrets, restricted datasets, personal information or other
+sensitive content.
 
-The `notebooks/` directory contains the seven-step learning and experimentation workflow:
+## Current limitations and next improvements
 
-1. Machine Learning
-2. Deep Learning
-3. NLP
-4. Generative AI
-5. RAG
-6. Hybrid RAG
-7. End-to-End Hybrid RAG
+The current results are a baseline, not a final production validation.
+The most useful next steps are:
 
-The backend is a deployment layer over the saved notebook artifacts; notebooks do not need to be retrained to run inference when all saved artifacts are present.
+1.  **Expand the RAG benchmark:** increase the number and variety of
+    labelled questions, including paraphrases, ambiguous queries,
+    no-answer cases and multi-record questions.
+2.  **Strengthen relevance labels:** independently review relevant
+    record IDs and preserve a versioned gold dataset.
+3.  **Improve answer evaluation:** use multiple human reviewers, a
+    documented scoring rubric and adjudication for disagreements.
+4.  **Fix text encoding:** remove mojibake in generated answers and
+    verify punctuation, symbols and units from source records.
+5.  **Measure citation support:** assess each material answer claim
+    against its cited source, not just whether a record ID exists.
+6.  **Benchmark retrieval variants:** compare FAISS-only, BM25-only,
+    hybrid RRF and hybrid-plus-reranking on the same held-out queries.
+7.  **Validate RUL generalization:** document preprocessing and split
+    strategy, compare against simple baselines, and report results
+    across additional C-MAPSS subsets where appropriate.
+8.  **Improve operational safeguards:** keep the research-only
+    disclaimer visible and prevent generated text from being mistaken
+    for approved maintenance data.
+
+## Important safety and scope
+
+AeroMind AI is a research and educational demonstration. Its predictions
+and generated summaries are not certified, validated or approved for
+aviation maintenance decisions. Historical records may be incomplete,
+ambiguous or incorrectly retrieved; model outputs may be wrong. Always
+use approved aircraft maintenance documentation and appropriately
+authorized aviation professionals for real maintenance work.
+
+## Author
+
+**Ravinuthala Venkata Siva Prasad**
+
+-   GitHub:
+    [Ravinuthala-Venkata-Siva-Prasad](https://github.com/Ravinuthala-Venkata-Siva-Prasad)
+-   Project repository:
+    [AeroMind-AI](https://github.com/Ravinuthala-Venkata-Siva-Prasad/AeroMind-AI)
+-   LinkedIn:
+    [Profile](https://www.linkedin.com/in/ravinuthala-venkata-siva-prasad/)
+
+------------------------------------------------------------------------
+
+*This README reports the current project configuration and evaluation
+run. Re-run the evaluation after changing data, labels, preprocessing,
+model weights, retrieval settings or prompts, and update the reported
+results accordingly.*

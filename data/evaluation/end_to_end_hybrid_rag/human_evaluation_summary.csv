@@ -1,0 +1,5 @@
+﻿"metric","average_score","maximum_score","questions_reviewed"
+"factual_grounding_1_to_5","5","5","3"
+"citation_support_1_to_5","5","5","3"
+"relevance_1_to_5","5","5","3"
+"completeness_1_to_5","4","5","3"

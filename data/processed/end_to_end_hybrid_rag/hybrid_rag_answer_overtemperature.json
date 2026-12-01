@@ -1,0 +1,38 @@
+﻿{
+    "question":  "Which maintenance records report engine overtemperature?",
+    "answer":  "**Summary**  \nOnly one of the retrieved maintenance records explicitly reports an engine overâtemperature condition.\n\n**Record reporting overtemperature**  \n- **Recordâ¯105055** â The problem/complaint is âR/H ENGINE OVER TEMP 503*â (rightâhand engine over temperature of 503â¯Â°F) and the additional source text repeats this description.â¯[Record ID: 105055]\n\n**Records without overtemperature reports**  \nThe other records (105834, 104681, 100135, 104399) describe rough engine operation, oil leaks, CHT probe issues, and bolt leaks, but none mention an overâtemperature condition.\n\n**Limitation**  \nBased solely on the supplied records, only Recordâ¯105055 documents an engine overtemperature. If additional records exist outside this set, they are not reflected here.",
+    "sources":  [
+                    {
+                        "record_id":  "105055",
+                        "score":  3.0327847003936768,
+                        "problem_text":  "R/H ENGINE OVER TEMP 503*.",
+                        "action_text":  "PERFORMED GROUND RUN; ALL SYSTEMS CK GOOD. CK\u0027ED COMPRE"
+                    },
+                    {
+                        "record_id":  "105834",
+                        "score":  0.9557099342346191,
+                        "problem_text":  "ROUGH ENGINE.",
+                        "action_text":  "RAN A/C, WARMED TO OPERATING TEMPERATURE, NO DEFECTS NO"
+                    },
+                    {
+                        "record_id":  "104681",
+                        "score":  0.5878190398216248,
+                        "problem_text":  "R/H ENGINE HAS OIL LEAK ON LIFT BOLT.",
+                        "action_text":  "REMOVED BOLT, APPLIED HIGH TEMP SILICONE \u0026 RETORQUED BO"
+                    },
+                    {
+                        "record_id":  "100135",
+                        "score":  0.34800735116004944,
+                        "problem_text":  "CHT NEEDLE BOUNCES \u0026 HAD ENGINE RUN ROUGH MOMENTARILY.",
+                        "action_text":  "REMOVED \u0026 REPLACED CHT PROBE. INSP ENGINE, NO DEFECTS N"
+                    },
+                    {
+                        "record_id":  "104399",
+                        "score":  0.25589922070503235,
+                        "problem_text":  "BOLT LEAKING ON TOP OF ENGINE.",
+                        "action_text":  "RESEALED BOLT \u0026 APPLIED HIGH TEMP RTB TO TOP OF CASE, A"
+                    }
+                ],
+    "citation_integrity_pass":  true,
+    "disclaimer":  "Historical-record search and summarization only. This is not approved maintenance data, a maintenance instruction, an airworthiness decision, or authorization to return an aircraft to service."
+}

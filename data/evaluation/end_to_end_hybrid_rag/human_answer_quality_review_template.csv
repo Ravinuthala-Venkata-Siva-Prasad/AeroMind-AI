@@ -1,5 +1,5 @@
-query,answer,factual_grounding_1_to_5,citation_support_1_to_5,relevance_1_to_5,completeness_1_to_5,unsupported_claim_count,reviewer_notes,reviewed_by,review_date
-What do the historical maintenance records say about engine oil leaks?,"**Summary**  
+﻿"query","answer","factual_grounding_1_to_5","citation_support_1_to_5","relevance_1_to_5","completeness_1_to_5","unsupported_claim_count","reviewer_notes","reviewed_by","review_date"
+"What do the historical maintenance records say about engine oil leaks?","**Summary**  
 The retrieved maintenance entries document several instances of oil‑leak complaints on the aircraft’s engines. Leaks were reported on the right‑hand (R/H) side of the engine, on oil‑return lines, at a crankcase seal location, and on a backbone bolt. In some cases the leak was verified as “good” (i.e., not present on re‑check), while one record shows a seal replacement to correct a confirmed leak.
 
 **Record examples**
@@ -13,4 +13,23 @@ The retrieved maintenance entries document several instances of oil‑leak compl
 | 105248 | R/H engine backbone bolt leaking a small amount of oil. | Leak check later reported as “good.” |
 
 **Limitations**  
-These five records represent only a subset of the aircraft’s maintenance history; they do not capture every occurrence of oil‑leak issues, nor do they provide a complete picture of all possible leak sources or long‑term outcomes. Additional records would be needed for a comprehensive assessment.",,,,,,,,
+These five records represent only a subset of the aircraft’s maintenance history; they do not capture every occurrence of oil‑leak issues, nor do they provide a complete picture of all possible leak sources or long‑term outcomes. Additional records would be needed for a comprehensive assessment.","5","5","5","3","0","Five retrieved records were checked against the original MaintNet records. All five support the reported leak locations and findings. Coverage is limited to 5 of 25 manually labelled relevant records.","Human reviewer","2026-12-01"
+"Which maintenance records report engine overtemperature?","**Summary**  
+Only one of the retrieved maintenance records explicitly reports an engine overâtemperature condition.
+
+**Record reporting overtemperature**  
+- **Recordâ¯105055** â The problem/complaint is âR/H ENGINE OVER TEMP 503*â (rightâhand engine over temperature of 503â¯Â°F) and the additional source text repeats this description.â¯[Record ID: 105055]
+
+**Records without overtemperature reports**  
+The other records (105834, 104681, 100135, 104399) describe rough engine operation, oil leaks, CHT probe issues, and bolt leaks, but none mention an overâtemperature condition.
+
+**Limitation**  
+Based solely on the supplied records, only Recordâ¯105055 documents an engine overtemperature. If additional records exist outside this set, they are not reflected here.","5","5","5","5","0","Record 105055 verified against original MaintNet source. It reports R/H engine overtemperature at 503 degrees. Other four retrieved records do not report engine overtemperature. Answer contains text encoding issues.","Human reviewer","2026-12-01"
+"Which historical records describe spark plug fouling?","**Summary**  
+Among the supplied maintenance records, only one explicitly mentions sparkâplug fouling.
+
+**Record that describes fouling**  
+- **Recordâ¯100004** â The engine runâup revealed that the lower plug in cylinderâ¯2 was fouled.â¯[Record ID: 100004]
+
+**Limitations**  
+- The answer is based solely on the five records provided. Other historical records not included here may also describe sparkâplug fouling, but they are not part of this dataset.","5","5","5","4","0","Record 100004 verified against original MaintNet source: cylinder 2 lower plug fouled. Other four retrieved records describe different spark plug or cylinder issues, not explicit fouling. Answer contains text encoding issues.","Human reviewer","2026-12-01"
