@@ -35,6 +35,10 @@ AeroMind AI is a research project that combines **Remaining Useful Life (RUL) pr
 | Backend | FastAPI |
 | Frontend | HTML, CSS, JavaScript |
 | Environment | uv |
+| Containerization | Docker |
+| Continuous Integration | GitHub Actions |
+| Cloud infrastructure | AWS EC2, AWS Systems Manager (SSM) |
+| Workload identity | AWS IAM OIDC provider, GitHub Actions OIDC |
 
 ## Architecture
 
@@ -209,6 +213,98 @@ When the application is running:
 | Web application | `http://127.0.0.1:8000/app/` |
 | API documentation | `http://127.0.0.1:8000/api/docs` |
 | Health check | `http://127.0.0.1:8000/api/health` |
+
+## Continuous Integration (CI)
+
+GitHub Actions is configured to run the existing CI workflow for pushes and pull requests targeting the `main` branch.
+
+The current CI workflow:
+
+1. Checks out the repository.
+2. Sets up Python 3.11.
+3. Installs `uv`.
+4. Installs locked project and development dependencies.
+5. Runs the automated test suite with Pytest.
+6. Builds the Docker image.
+
+**Verified CI status:**
+- Local automated tests: **7 tests passed**.
+- GitHub Actions CI workflow: **successful**.
+- Docker image build in GitHub Actions: **successful**.
+
+The deployment script `scripts/deploy_ec2.sh` has also been added to the repository. Its presence in GitHub does not mean that automated deployment has been activated or tested yet.
+
+## AWS Infrastructure and Deployment Status
+
+AeroMind AI is hosted on an AWS EC2 Ubuntu instance and managed through AWS Systems Manager (SSM).
+
+| Component | Current status |
+|---|---|
+| AWS EC2 instance | **Configured** |
+| AWS Region | `ap-southeast-2` (Sydney) |
+| EC2 instance ID | `i-0a7efed36f62937ae` |
+| SSM Agent | **Installed and running** |
+| SSM managed-node registration | **Online** |
+| Existing Docker application | **Running** |
+| Application health endpoint | **HTTP 200 OK** |
+| GitHub OIDC identity provider in AWS IAM | **Created** |
+| GitHub deployment IAM role | **Created** |
+| SSM deployment policy attached to role | **Attached** |
+| GitHub Actions OIDC authentication test | **Pending** |
+| Automated deployment through GitHub Actions and SSM | **Pending** |
+| Post-deployment health check from workflow | **Pending** |
+
+The EC2 application currently runs in Docker as `aeromind-ai`, with port `8000` mapped to the host. The application health endpoint is `/api/health`. The EC2 project directory is `/home/ubuntu/AeroMind-AI`.
+
+The EC2 `.env` file contains runtime configuration, including the Groq API key. It must remain on the EC2 instance and must not be committed to GitHub or printed in workflow logs.
+
+### GitHub OIDC configuration
+
+An AWS IAM OIDC identity provider has been created for:
+
+`https://token.actions.githubusercontent.com`
+
+A dedicated IAM role has also been created for the AeroMind AI GitHub repository:
+
+`arn:aws:iam::316992254617:role/AeroMindGitHubDeployRole`
+
+The role trust policy is restricted to the repository `Ravinuthala-Venkata-Siva-Prasad/AeroMind-AI` and its `main` branch. An inline policy granting the role SSM command and command-status permissions for the EC2 deployment has been attached.
+
+**Important:** The AWS OIDC provider, IAM role, and role policy are configured. However, GitHub Actions has not yet completed an OIDC role-assumption test, and the automated SSM deployment workflow has not yet been enabled and verified. Therefore, continuous deployment is still in progress.
+
+## Deployment Workflow (Planned)
+
+The intended deployment flow is:
+
+```text
+Push to main
+     |
+     v
+GitHub Actions
+     |
+     v
+Run tests and build Docker image
+     |
+     v
+Authenticate to AWS using GitHub OIDC
+     |
+     v
+Assume AeroMindGitHubDeployRole
+     |
+     v
+Send deployment command through AWS SSM
+     |
+     v
+Update application on EC2
+     |
+     v
+Restart Docker container
+     |
+     v
+Verify /api/health
+```
+
+The deployment workflow must run only after the CI job succeeds and only for pushes to `main`. Pull requests should run CI checks but should not deploy to EC2.
 
 ## Reproduce the Evaluation
 
