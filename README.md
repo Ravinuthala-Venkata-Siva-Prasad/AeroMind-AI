@@ -264,6 +264,6 @@ AeroMind AI is an educational and research prototype. It is not certified or app
 
 - GitHub: [Profile](https://github.com/Ravinuthala-Venkata-Siva-Prasad)
 - Repository: [AeroMind-AI](https://github.com/Ravinuthala-Venkata-Siva-Prasad/AeroMind-AI)
-- LinkedIn: [Profile](https://www.linkedin.com/in/ravinuthala-venkata-siva-prasad/)
+- LinkedIn: [Profile](https://www.linkedin.com/in/ravinuthala-venkata-siva-prasad/) 
 
 ---
